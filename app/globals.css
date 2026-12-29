@@ -560,12 +560,21 @@ kbd {
 .illo-on { opacity: 0; animation: dvOn .9s linear forwards; }
 
 /* ── Responsivo ─────────────────────────────────────────────────────────── */
-@media (max-width: 700px) {
-  .stage { min-height: 0; }
-  /* Nome e botões em cima; os quatro links embaixo, sem precisar rolar. */
+/* Quando não cabe tudo numa linha: nome e botões em cima, os quatro links embaixo. */
+@media (max-width: 1100px) {
   .nav-brand { padding: 14px 0 10px; }
   .nav-tools { gap: 8px; }
-  .nav-links { order: 1; width: 100%; margin: 0; justify-content: space-between; gap: 8px; }
+  .nav-links { order: 1; width: 100%; margin: 0; }
+}
+@media (max-width: 1000px) {
+  .proj-row { grid-template-columns: 40px 220px minmax(0, 1fr) 24px; grid-template-areas: "n i t a" "n i c a"; row-gap: 12px; }
+  .proj-row .t { align-self: end; }
+  .proj-row .c { align-self: start; }
+  .proj-row .y { display: none; }
+}
+@media (max-width: 700px) {
+  .stage { min-height: 0; }
+  .nav-links { justify-content: space-between; gap: 8px; }
   .nav-link { padding: 12px 0 10px; letter-spacing: 0.04em; }
   .nav-link .num { display: none; }
   .folio-credit { display: none; }
@@ -584,6 +593,12 @@ kbd {
   .cert-row .a { display: none; }
   .cert-row .c { justify-self: start; }
   .steps > li { gap: 12px; }
+@media (max-width: 380px) {
+  .nav { column-gap: 8px; }
+  .nav-brand { font-size: 16px; letter-spacing: 0; }
+  .nav-link { font-size: 11px; letter-spacing: 0; }
+  .nav-tools .theme-btn, .nav-tools .lang-btn { padding: 5px 7px; font-size: 11px; letter-spacing: 0; }
+}
 }
 
 @media (max-width: 1100px) {
