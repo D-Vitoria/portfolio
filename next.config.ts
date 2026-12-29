@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
   assetPrefix: basePath ? `${basePath}/` : undefined,
   trailingSlash: true,
   images: { unoptimized: true },
+  // Página 404 própria: com uma base por idioma, ela fica em app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
   },

@@ -25,7 +25,7 @@ const pt = {
   meta: {
     homeTitle: 'Diana Vitória de Araújo — QA Analyst & Designer',
     description:
-      'Analista de QA especialista em automação com Cypress e Playwright, e designer em formação. Baseada em Penápolis, SP — disponível remotamente.',
+      'Analista de QA com foco em automação com Cypress e Playwright, e designer em formação. Baseada em Penápolis, SP — disponível remotamente.',
     about: 'Sobre',
     projects: 'Trabalhos',
     contact: 'Contato',
@@ -66,7 +66,7 @@ const pt = {
     photoAlt: 'Diana Vitória de Araújo',
     bio: [
       'Sou Diana, analista de QA — hoje à frente da qualidade do **eFornecedor**, sistema de cadastro e gestão de fornecedores dentro do ecossistema dos produtos da AZ. No dia a dia, isso significa planejar testes, automatizar cenários e garantir que o que foi prometido chegue inteiro até quem usa.',
-      'Fora do expediente, construo a **Davore Studio**, meu estúdio de design e comunicação, e curso Publicidade & Propaganda e Design Gráfico — uma transição deliberada e gradual da engenharia de qualidade para a criação de marcas. Essa lógica de coerência vale tanto para um sistema quanto para uma marca.',
+      'Fora do expediente, construo a **Lumeni Creative Studio**, meu estúdio de design e comunicação, e curso Publicidade e Propaganda — uma transição deliberada e gradual da engenharia de qualidade para a criação de marcas. Essa lógica de coerência vale tanto para um sistema quanto para uma marca.',
     ],
     facts: [
       { k: 'Formação', v: 'Publicidade e Propaganda' },
@@ -125,10 +125,10 @@ const pt = {
         {
           when: '2023 — presente',
           title: 'Fundadora & Designer',
-          org: 'Davore Studio · Penápolis, SP · autônoma',
+          org: 'Lumeni Creative Studio · Penápolis, SP · autônoma',
           tag: 'Criação',
           kind: 'accent' as TagKind,
-          items: ['Identidade visual, branding e materiais gráficos para clientes', 'Figma, Illustrator, Canva, CorelDRAW'],
+          items: ['Identidade visual, branding e materiais gráficos', 'Figma, Illustrator, Canva, CorelDRAW'],
         },
         {
           when: 'abr 2024 — presente',
@@ -182,28 +182,14 @@ const pt = {
       planning: 'Planejamento',
       social: 'Conteúdo / Social',
     } as Record<CatId, string>,
-    previewPlaceholder: 'imagem principal do projeto',
     case: {
       back: '← Todos os projetos',
       meta: { cat: 'Categoria', client: 'Cliente', role: 'Meu papel', year: 'Ano' },
-      imagePlaceholder: 'imagem principal do projeto',
       context: 'Contexto',
-      contextText: 'Quem é o cliente, qual era o momento e por que o projeto existiu. Dois ou três parágrafos curtos.',
       challenge: 'Desafio',
-      challengeText: 'O problema de comunicação que precisava ser resolvido, em uma frase clara.',
       process: 'Processo',
-      excerpt: 'Trecho',
-      excerptIntro:
-        'Primeiro parágrafo do texto publicado. Aqui entra a abertura, com a informação principal e o gancho que segura o leitor.',
-      excerptQuote: 'Uma frase marcante do texto, em destaque.',
-      excerptOutro:
-        'Continuação do trecho. Para textos longos, mostre uma parte e ofereça o link para a publicação completa.',
-      excerptCta: 'Ler publicação original',
       gallery: 'Galeria',
       result: 'Solução e resultado',
-      resultHeadline: 'Uma frase de destaque que resume a solução.',
-      resultText:
-        'O que foi entregue e o que mudou para o cliente. Se houver números ou um depoimento, eles entram aqui.',
       next: 'Próximo projeto',
     },
   },
@@ -215,7 +201,6 @@ const pt = {
       { label: 'LinkedIn', value: '/in/d-vitoria', href: 'https://www.linkedin.com/in/d-vitoria/' },
       { label: 'GitHub', value: '/D-Vitoria', href: 'https://github.com/D-Vitoria' },
     ],
-    cv: 'Baixar currículo (PDF)',
     printLink: 'Versão para imprimir',
     form: {
       name: 'Nome',
@@ -275,7 +260,7 @@ const pt = {
     faq: {
       label: 'Perguntas frequentes',
       items: [
-        { q: 'Você trabalha só com QA ou também com design?', a: 'Com os dois. Atuo como analista de QA e também crio identidade visual e peças de comunicação com a Davore Studio.' },
+        { q: 'Você trabalha só com QA ou também com design?', a: 'Com os dois. Atuo como analista de QA e também crio identidade visual e peças de comunicação com a Lumeni Creative Studio.' },
         { q: 'Atende clientes de fora de Penápolis?', a: 'Sim. Sou de Penápolis, SP, e estou disponível para trabalhar remotamente.' },
         { q: 'Quais ferramentas você usa?', a: 'Em QA: Cypress, Playwright, BDD com Gherkin e SQL. Em design: Figma, Illustrator, Photoshop, CorelDRAW e Canva.' },
         { q: 'Você faz identidade visual completa?', a: 'Faço: naming, logotipo, paleta de cores, sistema tipográfico e diretrizes de uso.' },
@@ -302,6 +287,13 @@ const pt = {
 
 export type Content = typeof pt;
 
+const enMonths: Record<string, string> = {
+  jan: 'Jan', fev: 'Feb', mar: 'Mar', abr: 'Apr', mai: 'May', jun: 'Jun',
+  jul: 'Jul', ago: 'Aug', set: 'Sep', out: 'Oct', nov: 'Nov', dez: 'Dec',
+};
+/** "ago 2026" → "Aug 2026" */
+const enDate = (date: string) => date.replace(/^[a-z]{3}/, (m) => enMonths[m] ?? m);
+
 const en: Content = {
   htmlLang: 'en',
   ui: {
@@ -324,7 +316,7 @@ const en: Content = {
   meta: {
     homeTitle: 'Diana Vitória de Araújo — QA Analyst & Designer',
     description:
-      'QA analyst specialized in automation with Cypress and Playwright, and designer in training. Based in Penápolis, SP, Brazil — available remotely.',
+      'QA analyst focused on automation with Cypress and Playwright, and designer in training. Based in Penápolis, SP, Brazil — available remotely.',
     about: 'About',
     projects: 'Work',
     contact: 'Contact',
@@ -343,7 +335,7 @@ const en: Content = {
   home: {
     aria: 'Introduction',
     kicker: 'Portfolio · 2027 Edition',
-    lead: 'I make sure what was promised arrives whole to the people who use it — in systems and in brands.',
+    lead: 'I make sure people get everything they were promised — from systems and from brands.',
     stamp: ['Creative', 'communication'],
     sub: 'QA Analyst & Designer',
     tocTitle: 'In this issue',
@@ -364,8 +356,8 @@ const en: Content = {
     heading: 'Communication with method.',
     photoAlt: 'Diana Vitória de Araújo',
     bio: [
-      "I'm Diana, a QA analyst — currently leading quality for **eFornecedor**, a supplier registration and management system within the AZ products ecosystem. Day to day, that means planning tests, automating scenarios and making sure what was promised arrives whole to the people who use it.",
-      "Outside work hours I'm building **Davore Studio**, my design and communication studio, and studying Advertising and Graphic Design — a deliberate, gradual move from quality engineering to brand creation. That logic of coherence applies to a system as much as to a brand.",
+      "I'm Diana, a QA analyst — currently leading quality for **eFornecedor**, a supplier registration and management system within the AZ products ecosystem. Day to day, that means planning tests, automating scenarios and making sure people get everything they were promised.",
+      "Outside work hours I'm building **Lumeni Creative Studio**, my design and communication studio, and studying Advertising — a deliberate, gradual move from quality engineering to brand creation. That logic of coherence applies to a system as much as to a brand.",
     ],
     facts: [
       { k: 'Education', v: 'Advertising' },
@@ -424,10 +416,10 @@ const en: Content = {
         {
           when: '2023 — present',
           title: 'Founder & Designer',
-          org: 'Davore Studio · Penápolis, SP · self-employed',
+          org: 'Lumeni Creative Studio · Penápolis, SP · self-employed',
           tag: 'Creative',
           kind: 'accent',
-          items: ['Visual identity, branding and graphic materials for clients', 'Figma, Illustrator, Canva, CorelDRAW'],
+          items: ['Visual identity, branding and graphic materials', 'Figma, Illustrator, Canva, CorelDRAW'],
         },
         {
           when: 'Apr 2024 — present',
@@ -451,7 +443,7 @@ const en: Content = {
         },
         {
           when: 'May 2026 — May 2028 · on hold',
-          title: 'Technologist in Graphic Design',
+          title: 'Technology Degree in Graphic Design (Tecnólogo)',
           org: 'UNINTER — International University Center',
           tag: 'Education',
           kind: 'neutral',
@@ -481,28 +473,14 @@ const en: Content = {
       planning: 'Planning',
       social: 'Content / Social',
     },
-    previewPlaceholder: 'project main image',
     case: {
       back: '← All projects',
       meta: { cat: 'Category', client: 'Client', role: 'My role', year: 'Year' },
-      imagePlaceholder: 'project main image',
       context: 'Context',
-      contextText: 'Who the client is, what the moment was and why the project existed. Two or three short paragraphs.',
       challenge: 'Challenge',
-      challengeText: 'The communication problem that needed solving, in one clear sentence.',
       process: 'Process',
-      excerpt: 'Excerpt',
-      excerptIntro:
-        'First paragraph of the published text. This is the opening, with the main information and the hook that holds the reader.',
-      excerptQuote: 'A striking line from the text, highlighted.',
-      excerptOutro:
-        'Continuation of the excerpt. For long texts, show a part and link to the full publication.',
-      excerptCta: 'Read the original publication',
       gallery: 'Gallery',
       result: 'Solution and result',
-      resultHeadline: 'A standout sentence that sums up the solution.',
-      resultText:
-        'What was delivered and what changed for the client. If there are numbers or a testimonial, they go here.',
       next: 'Next project',
     },
   },
@@ -514,7 +492,6 @@ const en: Content = {
       { label: 'LinkedIn', value: '/in/d-vitoria', href: 'https://www.linkedin.com/in/d-vitoria/' },
       { label: 'GitHub', value: '/D-Vitoria', href: 'https://github.com/D-Vitoria' },
     ],
-    cv: 'Download résumé (PDF)',
     printLink: 'Printable version',
     form: {
       name: 'Name',
@@ -527,7 +504,7 @@ const en: Content = {
       message: 'Message',
       messagePh: 'Tell me a little about the project',
       send: 'Send message',
-      note: 'On sending, your email app opens with the message ready.',
+      note: 'When you send it, your email app opens with the message ready.',
     },
   },
   services: {
@@ -574,7 +551,7 @@ const en: Content = {
     faq: {
       label: 'FAQ',
       items: [
-        { q: 'Do you only do QA, or design as well?', a: 'Both. I work as a QA analyst and also create visual identity and communication pieces with Davore Studio.' },
+        { q: 'Do you only do QA, or design as well?', a: 'Both. I work as a QA analyst and also create visual identity and communication pieces with Lumeni Creative Studio.' },
         { q: 'Do you work with clients outside Penápolis?', a: "Yes. I'm based in Penápolis, SP, Brazil, and available to work remotely." },
         { q: 'Which tools do you use?', a: 'In QA: Cypress, Playwright, BDD with Gherkin and SQL. In design: Figma, Illustrator, Photoshop, CorelDRAW and Canva.' },
         { q: 'Do you do full visual identities?', a: 'Yes: naming, logo, color palette, typographic system and usage guidelines.' },
@@ -589,7 +566,7 @@ const en: Content = {
     all: 'All',
     filterAria: 'Filter by topic',
     tags: { design: 'Design', communication: 'Communication' },
-    items: pt.certs.items,
+    items: pt.certs.items.map((c) => ({ ...c, date: enDate(c.date) })),
   },
 };
 

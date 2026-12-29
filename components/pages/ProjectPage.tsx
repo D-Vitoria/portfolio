@@ -23,7 +23,6 @@ export default function ProjectPage({ locale, slug }: { locale: Locale; slug: st
     { k: c.meta.role, v: p.role },
     { k: c.meta.year, v: p.year },
   ];
-  const gallery = p.gallery ?? [];
 
   return (
     <article>
@@ -48,22 +47,20 @@ export default function ProjectPage({ locale, slug }: { locale: Locale; slug: st
             ))}
           </dl>
         </div>
-        <div className="ph grayscale">
-          {p.image
-            // eslint-disable-next-line @next/next/no-img-element
-            ? <img src={`${basePath}${p.image}`} alt="" />
-            : <span>[ {c.imagePlaceholder} ]</span>}
+        <div className="ph">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`${basePath}${p.image}`} alt="" />
         </div>
       </header>
 
       <section className="case-cols">
         <div>
           <span className="label" style={labelStyle}>{c.context}</span>
-          <p>{c.contextText}</p>
+          <p>{p.context}</p>
         </div>
         <div>
           <span className="label" style={labelStyle}>{c.challenge}</span>
-          <p>{c.challengeText}</p>
+          <p>{p.challenge}</p>
         </div>
         <div>
           <span className="label" style={labelStyle}>{c.process}</span>
@@ -71,41 +68,20 @@ export default function ProjectPage({ locale, slug }: { locale: Locale; slug: st
         </div>
       </section>
 
-      {gallery.length === 0 ? (
-        <section className="case-block ruled-bottom">
-          <div className="side"><span className="label">{c.excerpt}</span></div>
-          <div className="body" style={{ maxWidth: 760 }}>
-            <p style={{ fontSize: 19, lineHeight: 1.7, maxWidth: 'none' }}>{c.excerptIntro}</p>
-            <blockquote
-              style={{
-                margin: '8px 0', padding: '20px 0', fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: 30,
-                lineHeight: 1.2, color: 'var(--color-accent-700)',
-                borderTop: '2px solid var(--color-text)', borderBottom: '2px solid var(--color-text)',
-              }}
-            >
-              “{c.excerptQuote}”
-            </blockquote>
-            <p style={{ fontSize: 19, lineHeight: 1.7, maxWidth: 'none' }}>{c.excerptOutro}</p>
-            <span className="btn btn-secondary" style={{ alignSelf: 'flex-start', minWidth: 280 }}>
-              {c.excerptCta} <span aria-hidden="true">↗</span>
-            </span>
+      <section className="gallery" aria-label={c.gallery}>
+        {p.gallery.map((src, k) => (
+          <div key={src} className={`ph${k === 0 && p.gallery.length % 2 === 1 ? ' wide' : ''}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${basePath}${src}`} alt={p.galleryAlt[k]} loading="lazy" />
           </div>
-        </section>
-      ) : (
-        <section className="gallery" aria-label={c.gallery}>
-          {gallery.map((label, k) => (
-            <div key={label} className={`ph grayscale${k === 0 && gallery.length % 2 === 1 ? ' wide' : ''}`}>
-              <span>[ {label} ]</span>
-            </div>
-          ))}
-        </section>
-      )}
+        ))}
+      </section>
 
       <section className="case-block ruled-bottom">
         <div className="side"><span className="label">{c.result}</span></div>
         <div className="body">
-          <p className="big">{c.resultHeadline}</p>
-          <p>{c.resultText}</p>
+          <p className="big">{p.resultHeadline}</p>
+          <p>{p.result}</p>
         </div>
       </section>
 

@@ -15,13 +15,15 @@ export default function Nav() {
   return (
     <nav className="nav" aria-label={t.ui.navAria} lang={locale}>
       <Link href={sections[0].href} className="nav-brand">Diana Vitória</Link>
-      <div className="nav-right">
+      <div className="nav-links">
         {sections.map((s, i) => (
           <Link key={s.key} href={s.href} className="nav-link" aria-current={i === index ? 'page' : undefined}>
             <span className="num">{String(i + 1).padStart(2, '0')}</span>
             {s.label}
           </Link>
         ))}
+      </div>
+      <div className="nav-tools">
         <Link
           href={counterpartPath(path)}
           className="lang-btn"

@@ -1,10 +1,10 @@
 // Recorta o retrato da página "Sobre mim" rente ao desenho.
-// Lê public/assets/img/image.png (seu original, não é alterado) e gera sobre-retrato.webp:
+// Lê originais/retrato.png (seu original, não é alterado) e gera sobre-retrato.webp:
 // sem a sobra de fundo em volta e sem a linha de chão (o site desenha a linha com CSS).
-// Uso: node scripts/crop-portrait.mjs   (rode de novo se trocar o image.png)
+// Uso: node scripts/crop-portrait.mjs   (rode de novo se trocar o retrato.png)
 import sharp from 'sharp';
 
-const SRC = 'public/assets/img/image.png';
+const SRC = 'originais/retrato.png';
 const OUT = 'public/assets/img/sobre-retrato.webp';
 const MARGIN = 32; // respiro em volta do desenho, em px da imagem original
 
